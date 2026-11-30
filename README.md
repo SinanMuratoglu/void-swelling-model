@@ -4,7 +4,7 @@ A mean-field rate-theory model of void swelling, one of the main processes that 
 
 ## Model
 
-**Point-defect balance** (concentrations in atomic fraction):
+**Point-defect balance** (atomic fraction):
 
     dCv/dt = εK₀ − R·Cv·Ci − Dv·Zv·ρd·(Cv − Cv_th) − Dv·4πrNc·(Cv − Cv_e(r))
     dCi/dt = εK₀ − R·Cv·Ci − Di·(Zi·ρd + 4πrNc)·Ci
@@ -28,7 +28,7 @@ The full stiff system (Cv, Ci, r) is integrated with LSODA. For long dose histor
 
 ## Parameters (~ solution-annealed 316 SS)
 
-E_m^v = 1.30 eV, E_m^i = 0.20 eV, E_f^v = 1.50 eV, S_f^v = 1.5 k, a₀ = 0.359 nm, ρd = 10¹⁴ m⁻², Zi/Zv = 1.15, γ = 1 J/m², Nc = 5×10²⁰ m⁻³, r_iv = 0.65 nm, ε = 0.3. All of them live in one `Material` dataclass, so any of them can be swept.
+E_m^v = 1.30 eV, E_m^i = 0.20 eV, E_f^v = 1.50 eV, S_f^v = 1.5 k, a₀ = 0.359 nm, ρd = 10¹⁴ m⁻², Zi/Zv = 1.15, γ = 1 J/m², Nc = 5×10²⁰ m⁻³, r_iv = 0.65 nm, ε = 0.3. 
 
 ## Results
 
