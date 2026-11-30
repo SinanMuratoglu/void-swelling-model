@@ -1,4 +1,4 @@
-"""Generate all figures for the void-swelling rate-theory model."""
+"""Generate all figures for the void-swelling rate-theory model"""
 import os
 import numpy as np
 import matplotlib.pyplot as plt
@@ -110,7 +110,7 @@ def critical_radius(mat, irr):
     rs = np.logspace(np.log10(3e-10), np.log10(2e-7), 400)
     g = np.array([void_growth_rate(mat, irr, r) for r in rs])
     if np.all(g > 0):
-        return np.nan            # every size grows: no critical radius in range
+        return np.nan            
     if np.all(g < 0):
         return np.nan
     j = np.where(np.diff(np.sign(g)) > 0)[0]
