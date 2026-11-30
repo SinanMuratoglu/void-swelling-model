@@ -22,7 +22,9 @@ A mean-field rate-theory model of void swelling, one of the main processes that 
     dr/dt = (1/r)·[Dv·(Cv − Cv_e(r)) − Di·Ci]
     ΔV/V = (4/3)π r³ Nc
 
-**Numerics.** The full stiff system (Cv, Ci, r) is integrated with LSODA. For long dose histories, the model takes advantage of the large gap in timescales: point defects reach steady state in hours or less, while voids grow over months. So the steady-state balance is solved analytically and only r(t) is integrated. At 400–550 °C the two methods agree to 4 sigfigs (`run_analysis.py → check_qss`).
+**Numerics** 
+
+The full stiff system (Cv, Ci, r) is integrated with LSODA. For long dose histories, the model takes advantage of the large gap in timescales: point defects reach steady state in hours or less, while voids only grow appreciably at month timescales. So the steady-state balance is solved analytically and only r(t) is integrated. At 400–550 °C the two methods agree to 4 sigfigs (`run_analysis.py → check_qss`).
 
 ## Parameters (~ solution-annealed 316 SS)
 
