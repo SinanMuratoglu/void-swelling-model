@@ -126,9 +126,19 @@ def fig_rcrit():
     for K0, lab, c in [(1e-6, "10$^{-6}$ dpa/s", ORANGE), (1e-3, "10$^{-3}$ dpa/s", AQUA)]:
         rc = np.array([critical_radius(m, Irradiation(T=t + C2K, K0=K0)) for t in Ts])
         ax.semilogy(Ts, rc * 1e9, color=c, label=lab)
+        # T_crit: where the critical radius crosses the embryo radius
+        ok = np.isfinite(rc)
+        j = np.where(np.diff(np.sign(rc[ok] - m.r0)) > 0)[0]
+        if len(j):
+            T_ok, rc_ok = Ts[ok], rc[ok]
+            k = j[0]
+            T_crit = T_ok[k] + (m.r0 - rc_ok[k]) * (T_ok[k + 1] - T_ok[k]) / (rc_ok[k + 1] - rc_ok[k])
+            ax.plot([T_crit, T_crit], [1e-3, m.r0 * 1e9], color="#4d4d4d", lw=1.2, ls="--")
+            ax.text(T_crit + 3, 0.27, "$T_{crit}$", fontsize=9, color=TEXT, va="bottom")
     ax.axhline(m.r0 * 1e9, color=TEXT2, lw=1, ls="--")
     ax.text(455, m.r0 * 1e9 * 1.15, f"embryo radius in model ({m.r0*1e9:.1f} nm)",
             fontsize=8, color=TEXT2)
+    ax.set_ylim(0.25, None)
     ax.set_xlabel("Irradiation temperature (°C)")
     ax.set_ylabel("Critical void radius (nm)")
     ax.set_title("Critical T separates void growth and dissolution regions")
