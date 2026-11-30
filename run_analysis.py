@@ -81,7 +81,7 @@ def fig_bell():
                     textcoords="offset points", ha="center", fontsize=8, color=TEXT)
     ax.set_xlabel("Irradiation temperature (°C)")
     ax.set_ylabel("Swelling rate (% per dpa)")
-    ax.set_title("Swelling peaks at intermediate T, and the peak moves with dose rate")
+    ax.set_title("Swelling max at intermediate T, shifts with dose rate")
     ax.set_ylim(0, None)
     ax.legend(loc="upper right", fontsize=8.5)
     save(fig, "2_swelling_rate_vs_T.png")
@@ -131,7 +131,7 @@ def fig_rcrit():
             fontsize=8, color=TEXT2)
     ax.set_xlabel("Irradiation temperature (°C)")
     ax.set_ylabel("Critical void radius (nm)")
-    ax.set_title("Above the critical radius voids grow; below it they dissolve")
+    ax.set_title("Voids grow above critical radius, dissolve below it")
     ax.legend(loc="upper left")
     save(fig, "4_critical_radius.png")
 
