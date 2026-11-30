@@ -131,7 +131,7 @@ def fig_rcrit():
             fontsize=8, color=TEXT2)
     ax.set_xlabel("Irradiation temperature (°C)")
     ax.set_ylabel("Critical void radius (nm)")
-    ax.set_title("Voids grow above critical radius, dissolve below it")
+    ax.set_title("Critical T separates void growth and dissolution regions")
     ax.legend(loc="upper left")
     save(fig, "4_critical_radius.png")
 
