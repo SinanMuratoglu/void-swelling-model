@@ -1,8 +1,7 @@
 """
 Point-defect rate theory model of void swelling in irradiated austenitic stainless steel.
 
-Mean-field (chemical rate theory) treatment in the style of Brailsford & Bullough (1972)
-and Mansur (1978/1994):
+Mean-field treatment in the style of Brailsford & Bullough (1972) and Mansur (1978/1994):
 
   Point-defect balance (concentrations as atomic fractions):
     dCv/dt = eps*K0 - R*Cv*Ci - Dv*kv2*(Cv - Cv_e)
@@ -18,9 +17,9 @@ and Mansur (1978/1994):
 
   Swelling:  dV/V = (4/3) pi r^3 Nc
 
-Simplifications (deliberate, documented): fixed void number density (no nucleation model),
-fixed dislocation density, ideal-gas helium with a fixed number of He atoms per void, single void size (no size
-distribution). These are exactly the extensions a cluster-dynamics model would add.
+Simplifications: fixed void number density (no nucleation model), fixed dislocation density, 
+ideal-gas helium with a fixed number of He atoms per void, single void size (no size
+distribution)
 """
 from dataclasses import dataclass, replace
 import numpy as np
@@ -48,7 +47,7 @@ class Material:
     n_He: float = 0.0           # helium atoms per void (ideal-gas pressure stabilizes embryos)
 
     @property
-    def Omega(self):            # atomic volume, FCC: a^3/4
+    def Omega(self):            # atomic volume
         return self.a0**3 / 4.0
 
     def D(self, Em, T):         # D = (a^2/6)... use jump-based D = a^2 * nu * exp(-Em/kT) / 6 * z ; z=12 -> 2 a^2 nu
@@ -82,7 +81,7 @@ class Irradiation:
 
 def _rhs_full(t, y, m: Material, irr: Irradiation):
     Cv, Ci, r = y
-    r = max(r, 3e-10)           # keep a dissolving void from reaching r = 0
+    r = max(r, 3e-10)           # keep dissolving voids from reaching r = 0
     T = irr.T
     Dv, Di = m.Dv(T), m.Di(T)
     G = irr.eps * irr.K0
