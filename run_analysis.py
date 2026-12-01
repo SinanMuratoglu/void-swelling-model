@@ -134,7 +134,7 @@ def fig_rcrit():
             k = j[0]
             T_crit = T_ok[k] + (m.r0 - rc_ok[k]) * (T_ok[k + 1] - T_ok[k]) / (rc_ok[k + 1] - rc_ok[k])
             ax.plot([T_crit, T_crit], [1e-3, m.r0 * 1e9], color="#4d4d4d", lw=1.2, ls="--")
-            ax.text(T_crit + 3, 0.27, "$T_{crit}$", fontsize=9, color=TEXT, va="bottom")
+            ax.text(T_crit + 3, m.r0 * 1e9 * 0.9, "$T_{crit}$", fontsize=9, color=TEXT, va="top")
     ax.axhline(m.r0 * 1e9, color=TEXT2, lw=1, ls="--")
     ax.text(455, m.r0 * 1e9 * 1.15, f"embryo radius in model ({m.r0*1e9:.1f} nm)",
             fontsize=8, color=TEXT2)
