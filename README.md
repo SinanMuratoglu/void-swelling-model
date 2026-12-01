@@ -40,7 +40,7 @@ E_m^v = 1.30 eV, E_m^i = 0.20 eV, E_f^v = 1.50 eV, S_f^v = 1.5 k, a₀ = 0.359 n
 
 ## Limitations and next steps
 
-- **No nucleation.** The model uses a fixed void density and embryo size, so it has no incubation dose. Real 316 swells little for the first 10–40 dpa, then settles at about 1 %/dpa. The natural next step is probably cluster dynamics: evolving the whole vacancy-cluster size distribution, so that nucleation, incubation, and the gradual high-temperature decline arise from the model instead of being put in by hand.
+- **No nucleation.** The model uses a fixed void density and embryo size, so it has no incubation dose. Real 316 swells little for the first 10-50 dpa, with longer incubation at lower temperatures, then settles at about 1 %/dpa. The natural next step is probably cluster dynamics: evolving the whole vacancy-cluster size distribution, so that nucleation, incubation, and the gradual high-temperature decline arise from the model instead of being put in by hand.
 - Helium is supported as an ideal gas with a fixed number of He atoms per void. A real-gas equation of state and helium production from (n,α) reactions would make it realistic.
 - The dislocation density is fixed. In reality, irradiation drives it toward about 10¹⁴–10¹⁵ m⁻² regardless of where it starts.
 - Parameters are representative of literature rather than being fit to data;calibrating against published EBR-II/FFTF swelling data would be a good validation.
